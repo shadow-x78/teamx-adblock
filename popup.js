@@ -202,16 +202,17 @@
     state.lang = next;
     await chrome.storage.local.set({ [keys.lang]: next });
 
+    if (nodes.update.dataset.state !== "busy") nodes.update.dataset.state = "idle";
     applyLanguage();
     render();
   });
 
   const UPDATE_URL = "https://raw.githubusercontent.com/shadow-x78/teamx-adblock/main/updates.xml";
 
-  const setUpdateState = (state, text) => {
-    nodes.update.dataset.state = state;
+  const setUpdateState = (nextState, text) => {
+    nodes.update.dataset.state = nextState;
     nodes.updateText.textContent = text;
-    nodes.update.disabled = state === "busy";
+    nodes.update.disabled = nextState === "busy";
   };
 
   const parseVersion = (value) => {
