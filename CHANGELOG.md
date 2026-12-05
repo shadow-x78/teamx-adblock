@@ -62,7 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [v1.6.0] - 2026-11-18
 
 ### Added
-- feat: disable the toolbar action on every tab outside `olympustaff.com`. A
+- feat: disable the toolbar action on every tab outside `fareeqx.com`. A
   service worker enables the action on the site and disables it everywhere else,
   so the icon is greyed out and cannot be clicked on unrelated pages.
 - feat: keep the action state in step with tab activation, navigation, window
@@ -206,8 +206,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `.key`, `.p12`, `.pfx`); the release workflow fails when a key file becomes
   tracked and purges the key from the runner even when packing fails.
 - fix: trust `window.open` destinations only when the hostname is exactly
-  `olympustaff.com` or a subdomain of it, so look-alike hosts such as
-  `fakeolympustaff.com` can no longer pass.
+  `fareeqx.com` or a subdomain of it, so look-alike hosts such as
+  `fakefareeqx.com` can no longer pass.
 
 ### Audit & Cleanup
 - fix: let the CRX release step run. A step `if` cannot read that step's own `env`,
@@ -230,7 +230,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - feat: multi-layered blocking for in-page banners, popunders, and redirect popups
-  on `olympustaff.com`.
+  on `fareeqx.com`.
 - feat: declarative net request rules in `rules.json` blocking ad network assets
   (`acscdn.com`, `teethesmitsvah.com`, `blockadsnot.com`, `cnejpkmvsjvft.com`,
   `odpktokz.com`, `goodpics.net`).
@@ -251,7 +251,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore: rebrand the repository and project to `teamx-adblock` /
   `TeamX - AdBlock`.
 - chore: switch the license to the permissive MIT License.
-- feat: redesign the brand shield (`Cyber Hex-Shield`) to match Olympus Staff's
+- feat: redesign the brand shield (`Cyber Hex-Shield`) to match FareeqX's
   TeamX eagle proportions.
 - docs: refactor the documentation banners with compact typographic lockups and
   Pango Arabic text rendering.
@@ -267,6 +267,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat: targeted suppression of unwanted redirects and ad popups (`goodpics.net`,
   `/go/3343952`).
 - feat: safe passthrough for every legitimate `window.open` call.
-- feat: vector brand iconography tailored for Olympus Staff (`olympustaff.com`).
+- feat: vector brand iconography tailored for FareeqX (`fareeqx.com`).
 - feat: automatic update protocol through `update_url` and `updates.xml`.
 - feat: GitHub Actions packaging workflow for CRX generation and releases.

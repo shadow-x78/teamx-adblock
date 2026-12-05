@@ -34,7 +34,7 @@ Contributions to TeamX - AdBlock are welcome. Please note that this project is r
 // https://github.com/shadow-x78/teamx-adblock
 ```
 
-- **Pull requests:** from a fork, targeting `main`, with tests verified on `olympustaff.com`, a `CHANGELOG.md` entry, and clean commit logs.
+- **Pull requests:** from a fork, targeting `main`, with tests verified on `fareeqx.com`, a `CHANGELOG.md` entry, and clean commit logs.
 
 <a id="release-process-maintainers"></a>
 ## Release Process (maintainers)
@@ -51,7 +51,7 @@ Contributions to TeamX - AdBlock are welcome. Please note that this project is r
 <a id="verification-checklist"></a>
 ## Verification Checklist
 
-- [ ] Target domain scope strictly matches `olympustaff.com`.
+- [ ] Target domain scope strictly matches `fareeqx.com`.
 - [ ] Injected at `document_start` in `MAIN` execution world.
 - [ ] Known malicious ad popup domains (`goodpics.net`, `/go/3343952`) are fully suppressed.
 - [ ] Safe `window.open` calls execute without side-effects.

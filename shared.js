@@ -79,7 +79,7 @@ const TeamXContract = (() => {
   const listenerPattern =
     /goodpics\.net|\/go\/3343952|lastOpened|intervalSeconds|teethesmitsvah/i;
 
-  const siteHost = "olympustaff.com";
+  const siteHost = "fareeqx.com";
 
   const coerceEnabled = (value) => value !== false;
 

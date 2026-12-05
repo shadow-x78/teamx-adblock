@@ -25,7 +25,7 @@ Scope: the shipped extension only (`content.js`, `bridge.js`, `popup.*`, `rules.
   return values at `content.js:457` (`60`) and `content.js:466` (`468`).
 - Ruleset id `ruleset_1` lives in `manifest.json` and `popup.js:9`. A rename makes the
   switch silently stop disabling network blocking.
-- Trusted host `olympustaff.com` is typed in `manifest.json` (2 match patterns),
+- Trusted host `fareeqx.com` is typed in `manifest.json` (2 match patterns),
   `content.js:401`, and `popup.js:10-11`.
 
 ### Needless links — tied together, change for different reasons
@@ -137,7 +137,7 @@ Solves: hidden links #1.2, #1.3, #1.4, #1.5, #1.6, #1.9, #4.1.
 - `popup.js` queried storage with `defaults` (whose property names merely
   happened to equal the storage keys). It now builds the query from `storage.keys`
   explicitly, the same way the bridge does.
-- The popup's hint strings spelled out `olympustaff.com`. They are now
+- The popup's hint strings spelled out `fareeqx.com`. They are now
   `hintOn(host)` functions fed from the contract's `siteHost`.
 - `SITE_QUERY` re-derived the manifest's match patterns. The popup now asks for
   all tabs and filters them through `onSite()` using the contract's host rule.

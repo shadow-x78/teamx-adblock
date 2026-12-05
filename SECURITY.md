@@ -40,7 +40,7 @@ If you discover a security vulnerability or ad popup interception bypass in **Te
 - Or contact the maintainer directly through GitHub.
 
 Please include:
-1. Steps to reproduce the bypass on `olympustaff.com`.
+1. Steps to reproduce the bypass on `fareeqx.com`.
 2. Browser version and environment details.
 3. Any scripts or network payloads triggering the popup.
 

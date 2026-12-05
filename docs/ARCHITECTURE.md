@@ -30,11 +30,11 @@
 <a id="overview"></a>
 ## Overview
 
-`TeamX - AdBlock` operates a multi-layered defense architecture specifically optimized for `olympustaff.com` to eliminate all ads, popups, and anti-adblock modals:
+`TeamX - AdBlock` operates a multi-layered defense architecture specifically optimized for `fareeqx.com` to eliminate all ads, popups, and anti-adblock modals:
 
 ```mermaid
 flowchart TD
-    A[Browser navigates to olympustaff.com] --> B[declarativeNetRequest blocks ad network requests]
+    A[Browser navigates to fareeqx.com] --> B[declarativeNetRequest blocks ad network requests]
     A --> C[rules.css immediately collapses ad DOM elements]
     A --> D[bridge.js reads the stored on/off state]
     D --> D2[Publishes data-teamx-enabled on html]
@@ -81,7 +81,7 @@ the extension guarantees that its wrapper runs before any inline scripts or exte
 
   window.open = function (url) {
     const host = new URL(String(url), window.location.href).hostname;
-    const trusted = host === "olympustaff.com" || host.endsWith(".olympustaff.com");
+    const trusted = host === "fareeqx.com" || host.endsWith(".fareeqx.com");
     if (!trusted) {
       return null;
     }
@@ -91,8 +91,8 @@ the extension guarantees that its wrapper runs before any inline scripts or exte
 ```
 
 - **Clean passthrough**: `arguments` and `this` context are faithfully preserved.
-- **Strict suppression**: Any destination outside `olympustaff.com` immediately returns `null` and terminates the popup lifecycle.
-- **Label-boundary trust**: `fakeolympustaff.com` is rejected, so look-alike hosts cannot slip through the allowlist.
+- **Strict suppression**: Any destination outside `fareeqx.com` immediately returns `null` and terminates the popup lifecycle.
+- **Label-boundary trust**: `fakefareeqx.com` is rejected, so look-alike hosts cannot slip through the allowlist.
 
 ---
 
@@ -130,7 +130,7 @@ accumulates. The panel asks the isolated-world bridge for it over a
 permission is needed because the bridge already runs on the page.
 
 `background.js` is the service worker. It enables the toolbar action on
-`olympustaff.com` and disables it on every other tab, so the icon is greyed out
+`fareeqx.com` and disables it on every other tab, so the icon is greyed out
 and cannot be clicked away from the site, and it re-syncs on tab activation,
 navigation, and window focus.
 

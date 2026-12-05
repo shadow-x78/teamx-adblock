@@ -6,12 +6,12 @@
 
 # TeamX - AdBlock
 
-مانع النوافذ المنبثقة فائق السرعة المخصص لموقع أوليمبوس ستاف (`olympustaff.com`).
+مانع النوافذ المنبثقة فائق السرعة المخصص لموقع FareeqX (`fareeqx.com`).
 
 [![Version](https://img.shields.io/badge/version-1.7.1-2563eb?style=for-the-badge&logo=semver)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-dc2626?style=for-the-badge)](LICENSE)
 ![Manifest](https://img.shields.io/badge/manifest-v3-16a34a?style=for-the-badge&logo=googlechrome)
-[![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Brave%20%7C%20Edge-9333ea?style=for-the-badge&logo=googlechrome)](https://github.com/shadow-x78/teamx-adblock)
+[![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Brave%20%7C%20Edge%20%7C%20Titanium%20%7C%20Orion-9333ea?style=for-the-badge&logo=googlechrome)](https://github.com/shadow-x78/teamx-adblock)
 [![Auto--Update](https://img.shields.io/badge/auto--update-enabled-059669?style=for-the-badge&logo=githubactions)](docs/AUTO_UPDATE.md)
 
 </div>
@@ -30,7 +30,7 @@
 - [المقارنة](#المقارنة)
 - [نطاق العمل](#نطاق-العمل)
 - [المميزات](#المميزات)
-- [فيديو الشرح والتثبيت](#فيديو-الشرح-والتثبيت)
+- [الإصدارات والتحميل](#الإصدارات-والتحميل)
 - [طريقة التثبيت](#طريقة-التثبيت)
 - [التحديث التلقائي في الخلفية](#التحديث-التلقائي-في-الخلفية)
 - [البنية البرمجية](#البنية-البرمجية)
@@ -44,7 +44,7 @@
 <a id="نظرة-عامة"></a>
 ## نظرة عامة
 
-**TeamX - AdBlock** هي إضافة متصفح فائقة السرعة ومبنية بمعمارية Manifest V3 صُممت خصيصاً للقضاء التام والنهائي على كافة أشكال الإعلانات، البانرات، النوافذ المنبثقة، وإعادة التوجيه الإجباري على موقع `olympustaff.com`.
+**TeamX - AdBlock** هي إضافة متصفح فائقة السرعة ومبنية بمعمارية Manifest V3 صُممت خصيصاً للقضاء التام والنهائي على كافة أشكال الإعلانات، البانرات، النوافذ المنبثقة، وإعادة التوجيه الإجباري على موقع `fareeqx.com`.
 
 على عكس برامج الحجب العامة التي تبطئ التصفح بقوائم ضخمة وتتسبب في إطلاق تحذيرات حظر مانع الإعلانات، تدمج هذه الإضافة بين قواعد الحظر على مستوى الشبكة (`declarativeNetRequest`)، وحجب العناصر التجميلي (`rules.css`)، والتعطيل المسبق للأكواد البرمجية (`content.js`) في السياق الأصلي للصفحة (`world: "MAIN"`) عند `document_start`. تعمل الإضافة على شل حركة محركات الإعلانات مثل `aclib` وإزالة شريط `#fixedban` العائم وتخطي سكربتات كشف مانع الإعلانات دون أي وميض أو تأخير.
 
@@ -60,7 +60,7 @@
 | تجاوز كاشف مانع الإعلانات | ❌ تظهر نافذة الحظر | ⚠️ تعطل قارئ الفصول | ✅ **تخطي صامت وتلقائي لجميع الفحوصات** |
 | استهلاك الذاكرة | ~100-250 ميجابايت | ~30-60 ميجابايت | ✅ **أقل من 1 ميجابايت (معدوم)** |
 | سرعة واستجابة التصفح | تباطؤ ملحوظ في القارئ | تأثير متوسط | ✅ **سرعة أصلية فورية بدون أي تأخير** |
-| دعم المتصفحات | متفاوت | يتطلب إضافات إضافية | ✅ **كروم وفايرفوكس وKiwi بشكل شامل** |
+| دعم المتصفحات | متفاوت | يتطلب إضافات إضافية | ✅ **كروم وفايرفوكس وTitanium بشكل شامل** |
 | خصوصية النطاق | ❌ فلاتر عامة لكل المواقع | ⚠️ يتطلب إعداد يدوي | ✅ **موجّه ومحصور بالموقع فقط** |
 | التحديث التلقائي الصامت | ⚠️ متجر الإضافات | ⚠️ تحديثات يدوية | ✅ **بروتوكول Omaha الرسمي** |
 
@@ -70,8 +70,8 @@
 ## نطاق العمل
 
 تعمل الإضافة حصرياً على الروابط التالية:
-- `https://olympustaff.com/*`
-- `https://*.olympustaff.com/*`
+- `https://fareeqx.com/*`
+- `https://*.fareeqx.com/*`
 
 وتقوم بحظر واستئصال كافة أنواع الإعلانات:
 - **النوافذ المنبثقة وإعادة التوجيه:** اعتراض دوال `window.open` ومنع مستمعي النقر الخاطف (`goodpics.net`, `/go/3343952`, الروابط الترويجية).
@@ -88,21 +88,25 @@
 - ⚡ **تنفيذ فوري:** تبدأ فوراً عند `document_start` وقبل اكتمال تحميل عناصر الصفحة.
 - 🛡️ **حماية متعددة الطبقات:** تجمع بين قواعد الشبكة (`rules.json`) وتنسيقات CSS التجميلية (`rules.css`) واعتراض الجافاسكريبت (`content.js`).
 - 🛑 **حظر كامل وشامل:** صفر إعلانات داخل الصفحات، صفر أشرطة عائمة، صفر نوافذ منبثقة، وصفر إعادة توجيه.
-- 🦊 **دعم شامل للمتصفحات:** توافق كامل مع موزيلا فايرفوكس (Gecko 140+) ومتصفحات كروميوم (Chrome, Brave, Edge, Kiwi Browser).
+- 🦊 **دعم شامل للمتصفحات:** توافق كامل مع موزيلا فايرفوكس (Gecko 140+) ومتصفحات كروميوم (Chrome, Brave, Edge, Titanium Browser)، ودعم آيفون وآيباد عبر متصفح Orion من Kagi.
 - 🔄 **تحديثات تلقائية بدون تدخل المستخدم:** تدعم بروتوكول التحديث الرسمي لكروم (Omaha Protocol) لسحب التحديثات من GitHub وتثبيتها تلقائياً في الخلفية.
-- 🎨 **هوية بصرية أصلية:** أيقونات وشعار فيكتور مستوحى مباشرة من درع TeamX الرسمي لموقع Olympus Staff.
+- 🎨 **هوية بصرية أصلية:** أيقونات وشعار فيكتور مستوحى مباشرة من درع TeamX الرسمي لموقع FareeqX.
 - 🪶 **صفر اعتماديات:** كود جافاسكريبت نقي ونظيف بدون أي مكتبات خارجية.
 
 ---
 
-<a id="فيديو-الشرح-والتثبيت"></a>
-## فيديو الشرح والتثبيت
+<a id="الإصدارات-والتحميل"></a>
+## الإصدارات والتحميل
 
-دليل مرئي عملي يوضح خطوات التثبيت بالتفصيل على **الكمبيوتر** (متصفح كروم / كروميوم) و**الهاتف** (عبر متصفح Kiwi الرسمي):
+| المنصة | المتصفح | الصيغة | التحميل |
+| :--- | :--- | :---: | :--- |
+| ويندوز / ماك / لينكس | كروم، بريف، إيدج، أوبرا، فيفالدي | `.crx` | [TeamX-AdBlock.crx](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.crx) |
+| ويندوز / ماك / لينكس | موزيلا فايرفوكس | `.xpi` | [TeamX-AdBlock.xpi](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.xpi) |
+| أندرويد | Titanium Browser | `.crx` | [Titanium Browser](https://play.google.com/store/apps/details?id=io.github.jqssun.helium) · [ملف APK](https://github.com/jqssun/android-titanium-browser/releases/latest) |
+| آيفون / آيباد | Orion من Kagi | `.zip` | [Orion على App Store](https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200) · [TeamX-AdBlock.zip](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.zip) |
 
-<video src="https://github.com/user-attachments/assets/26e429e0-2202-436c-87e8-5f361f6f3d20" controls width="100%" style="max-width: 100%;">
-  <p>متصفحك لا يدعم تشغيل الفيديو المباشر. <a href="https://github.com/shadow-x78/teamx-adblock/blob/main/assets/videos/TeamX_AdBlock_Tutorial_AR.mp4">شاهد الفيديو على GitHub</a>.</p>
-</video>
+> [!NOTE]
+> لا يدعم متصفح كروم الرسمي على أندرويد الإضافات. يوفر **Titanium Browser** نسخة كروميوم مفتوحة المصدر ومحدّثة باستمرار تقبل تثبيت ملفات `.crx` المحلية وتحميل الإضافات غير المحزومة. لا يمكن لأجهزة iOS وiPadOS تشغيل إضافات كروميوم، لذا يتم دعم الآيفون عبر متصفح **Orion من Kagi** الذي يشغّل إضافات WebExtensions على محرك WebKit.
 
 ---
 
@@ -114,12 +118,22 @@
 2. افتح `chrome://extensions/` وفعّل **وضع المطور**.
 3. اسحب ملف `.crx` وأفلته داخل الصفحة لتثبيته فوراً.
 
-### للهواتف بنظام أندرويد (متصفح Kiwi)
-1. ثبّت **متصفح Kiwi** من [متجر Google Play](https://play.google.com/store/apps/details?id=com.kiwibrowser.browser).
+### للهواتف بنظام أندرويد (متصفح Titanium)
+1. ثبّت **Titanium Browser** من [متجر Google Play](https://play.google.com/store/apps/details?id=io.github.jqssun.helium) أو حمّل ملف APK من [إصدارات GitHub](https://github.com/jqssun/android-titanium-browser/releases/latest).
 2. حمّل ملف [`TeamX-AdBlock.crx`](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.crx).
-3. افتح الرابط `kiwi://extensions` في شريط العنوان.
-4. فعّل زر **وضع المطور**.
-5. اضغط على **+(from .zip/.crx/.user.js)** واختر ملف `.crx` الذي قمت بتحميله لتثبيته فوراً.
+3. من المتصفح افتح قائمة **⋮** ← **Extensions** ← **Titanium** ← **Options** ← **Extension marketplaces** ← **Install from file**.
+4. اختر ملف `TeamX-AdBlock.crx` الذي حمّلته وأكد التثبيت.
+5. افتح `fareeqx.com` وتأكد من تفعيل الإضافة من صفحة **Manage extensions**.
+
+### للآيفون والآيباد (متصفح Orion من Kagi)
+1. ثبّت **متصفح Orion** من [متجر التطبيقات](https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200).
+2. حمّل ملف [`TeamX-AdBlock.zip`](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.zip) على الجهاز.
+3. من Orion اضغط **•••** ← **Settings** ← **Extensions** وفعّل خيار **Chrome extensions**.
+4. اضغط **•••** ← **Extensions** ← **+** وثبّت الإضافة من ملف `.zip` الذي حمّلته.
+5. افتح `fareeqx.com` وتأكد من تفعيل الإضافة.
+
+> [!NOTE]
+> لا يدعم سفاري أو كروم على iOS تثبيت الإضافات. يوفّر Orion واجهة WebExtensions فوق محرك WebKit، لذا الدعم تجريبي وقد تكون بعض واجهات سطح المكتب غير متاحة.
 
 ### لمتصفح موزيلا فايرفوكس
 1. حمّل ملف [`TeamX-AdBlock.xpi`](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.xpi) from Releases.
@@ -147,7 +161,7 @@
 
 ```mermaid
 flowchart TD
-    A[المتصفح يتوجه لموقع olympustaff.com] --> B[كروم يحقن content.js عند document_start]
+    A[المتصفح يتوجه لموقع fareeqx.com] --> B[كروم يحقن content.js عند document_start]
     B --> C[سياق التنفيذ: MAIN world]
     C --> D[تغليف واعتراض window.open]
     D --> E{السكربت يطلب فتح نافذة}
@@ -170,9 +184,6 @@ teamx-adblock/
 │   │   ├── teamx-adblock-banner.png     # بانر التوثيق باللغة الإنجليزية
 │   │   ├── teamx-adblock-banner-ar.png  # بانر التوثيق باللغة العربية
 │   │   └── teamx-adblock-logo.png       # الشعار الأساسي فائق الدقة
-│   └── videos/
-│       ├── TeamX_AdBlock_Tutorial_AR.mp4   # فيديو الشرح باللغة العربية
-│       └── TeamX_AdBlock_Tutorial_EN.mp4   # فيديو الشرح باللغة الإنجليزية
 ├── docs/
 │   ├── ARCHITECTURE.md          # المعمارية التقنية ودورة حياة الاعتراض
 │   ├── ARCHITECTURE_AR.md       # المعمارية التقنية باللغة العربية
@@ -225,7 +236,7 @@ teamx-adblock/
 1. أنشئ تفريعاً (Fork) للمستودع وأنشئ فرعك الخاص (`feature/xyz`).
 2. التزم بنمط الكوميت الموحد: `teamx-adblock | <type>: <description>`.
 3. حافظ على كود جافاسكريبت أصلي نقي بدون اعتماديات.
-4. اختبر التوافق مباشرة مع موقع `olympustaff.com`.
+4. اختبر التوافق مباشرة مع موقع `fareeqx.com`.
 5. افتح Pull Request.
 
 يرجى مراجعة [إرشادات المساهمة](CONTRIBUTING.md) و [ميثاق السلوك](CODE_OF_CONDUCT.md).

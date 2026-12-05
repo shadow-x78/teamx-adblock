@@ -30,11 +30,11 @@
 <a id="نظرة-عامة"></a>
 ## نظرة عامة
 
-تعتمد **TeamX - AdBlock** معمارية دفاعية متعددة الطبقات مخصصة لموقع `olympustaff.com` لإبادة كافة أشكال الإعلانات، البانرات، النوافذ المنبثقة، وتخطي رسائل حظر مانع الإعلانات:
+تعتمد **TeamX - AdBlock** معمارية دفاعية متعددة الطبقات مخصصة لموقع `fareeqx.com` لإبادة كافة أشكال الإعلانات، البانرات، النوافذ المنبثقة، وتخطي رسائل حظر مانع الإعلانات:
 
 ```mermaid
 flowchart TD
-    A[المتصفح يتوجه لموقع olympustaff.com] --> B[declarativeNetRequest يحظر طلبات شبكات الإعلانات]
+    A[المتصفح يتوجه لموقع fareeqx.com] --> B[declarativeNetRequest يحظر طلبات شبكات الإعلانات]
     A --> C[rules.css يخفي عناصر وبانرات الإعلانات فوراً]
     A --> D[bridge.js يقرأ حالة التشغيل المحفوظة]
     D --> D2[ينشر data-teamx-enabled على عنصر html]
@@ -82,7 +82,7 @@ flowchart TD
 
   window.open = function (url) {
     const host = new URL(String(url), window.location.href).hostname;
-    const trusted = host === "olympustaff.com" || host.endsWith(".olympustaff.com");
+    const trusted = host === "fareeqx.com" || host.endsWith(".fareeqx.com");
     if (!trusted) {
       return null;
     }
@@ -92,8 +92,8 @@ flowchart TD
 ```
 
 - **تمرير طبيعي:** يتم الحفاظ على سياق `this` وجميع المعاملات `arguments` للنوافذ العادية.
-- **إخماد صارم:** أي وجهة خارج `olympustaff.com` تُمنع فوراً وإرجاع `null` لإيقاف دورة حياة النافذة المنبثقة.
-- **ثقة بحدود النطاق:** يُرفض المضيف `fakeolympustaff.com` فلا تتجاوز النطاقات المشابهة قائمة الثقة.
+- **إخماد صارم:** أي وجهة خارج `fareeqx.com` تُمنع فوراً وإرجاع `null` لإيقاف دورة حياة النافذة المنبثقة.
+- **ثقة بحدود النطاق:** يُرفض المضيف `fakefareeqx.com` فلا تتجاوز النطاقات المشابهة قائمة الثقة.
 
 ---
 
@@ -130,7 +130,7 @@ flowchart TD
 الصفحة أصلًا.
 
 `background.js` هو عامل الخدمة: يفعّل أيقونة شريط الأدوات على
-`olympustaff.com` ويعطّلها في كل تبويب آخر، فتبقى الأيقونة باهتة ولا يمكن
+`fareeqx.com` ويعطّلها في كل تبويب آخر، فتبقى الأيقونة باهتة ولا يمكن
 الضغط عليها خارج الموقع، ويعيد المزامنة عند تنشيط التبويب والتنقل وتركيز النافذة.
 
 ---

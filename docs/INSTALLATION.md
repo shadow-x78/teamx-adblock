@@ -5,7 +5,7 @@
 [![Version](https://img.shields.io/badge/version-1.7.1-2563eb?style=for-the-badge&logo=semver)](../CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-dc2626?style=for-the-badge)](../LICENSE)
 ![Manifest](https://img.shields.io/badge/manifest-v3-16a34a?style=for-the-badge&logo=googlechrome)
-![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Brave%20%7C%20Edge-9333ea?style=for-the-badge&logo=googlechrome)
+![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Brave%20%7C%20Edge%20%7C%20Titanium%20%7C%20Orion-9333ea?style=for-the-badge&logo=googlechrome)
 
 </div>
 
@@ -20,9 +20,9 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [Video Setup Walkthrough](#video-walkthrough)
 - [Chromium Browsers (Chrome, Brave, Edge, Opera)](#chromium-browsers)
-- [Android Devices (Kiwi Browser)](#android-kiwi)
+- [Android Devices (Titanium Browser)](#android-titanium)
+- [iPhone and iPad (Orion by Kagi)](#ios-orion)
 - [Mozilla Firefox](#mozilla-firefox)
 - [Load Unpacked Source](#load-unpacked)
 - [Browser Compatibility Matrix](#browser-compatibility)
@@ -33,15 +33,6 @@
 ## Overview
 
 You can install **TeamX - AdBlock** across all modern Chromium and Gecko (Firefox) browsers using pre-packaged extension binaries or from source.
-
----
-
-<a id="video-walkthrough"></a>
-## Video Setup Walkthrough
-
-<video src="https://github.com/user-attachments/assets/275fd7df-f6fc-42b6-a293-3d121013b46d" controls width="100%" style="max-width: 100%;">
-  <p>Your browser does not support embedded HTML5 video. <a href="https://github.com/shadow-x78/teamx-adblock/blob/main/assets/videos/TeamX_AdBlock_Tutorial_EN.mp4">Open the video on GitHub</a>.</p>
-</video>
 
 ---
 
@@ -59,17 +50,37 @@ You can install **TeamX - AdBlock** across all modern Chromium and Gecko (Firefo
 
 ---
 
-<a id="android-kiwi"></a>
-## Android Devices (Kiwi Browser)
+<a id="android-titanium"></a>
+## Android Devices (Titanium Browser)
 
-To block popups on Android mobile devices:
+Stock Chrome on Android cannot load extensions. **Titanium Browser** is an open-source Chromium build on the current engine that installs local `.crx` files and unpacked extensions:
 
-1. Download and install **Kiwi Browser** from the [Google Play Store](https://play.google.com/store/apps/details?id=com.kiwibrowser.browser).
+1. Install **Titanium Browser** from the [Google Play Store](https://play.google.com/store/apps/details?id=io.github.jqssun.helium) or sideload the APK from [GitHub Releases](https://github.com/jqssun/android-titanium-browser/releases/latest).
 2. Download [`TeamX-AdBlock.crx`](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.crx) to your device.
-3. Open Kiwi Browser and navigate to `kiwi://extensions`.
-4. Turn on the **Developer mode** toggle switch.
-5. Tap **+(from .zip/.crx/.user.js)** button.
-6. Select `TeamX-AdBlock.crx` from your Downloads folder to activate.
+3. Open the **⋮** menu → **Extensions** → **Titanium** → **Options** → **Extension marketplaces** → **Install from file**.
+4. Select `TeamX-AdBlock.crx` from your Downloads folder and confirm.
+5. Open `fareeqx.com` and verify the extension is enabled under **Manage extensions**.
+
+If the file install is unavailable in your build, extract the `.crx` to a folder, open `chrome://extensions`, enable **Developer mode**, tap **Load unpacked**, and select the extracted folder.
+
+> [!NOTE]
+> Google Play and GitHub builds update seamlessly between each other. The Play listing still uses the old `io.github.jqssun.helium` package ID.
+
+---
+
+<a id="ios-orion"></a>
+## iPhone and iPad (Orion by Kagi)
+
+iOS and iPadOS cannot run Chromium extensions. **Orion by Kagi** implements the WebExtensions API on WebKit, so the extension installs from a packaged `.zip` file:
+
+1. Install **Orion Browser** from the [App Store](https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200).
+2. Download [`TeamX-AdBlock.zip`](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.zip) on the device.
+3. In Orion, tap **•••** → **Settings** → **Extensions** and enable **Chrome extensions**.
+4. Tap **•••** → **Extensions** → **+** and install the extension from the downloaded `.zip` file.
+5. Open `fareeqx.com` and confirm the extension is enabled.
+
+> [!NOTE]
+> Orion's extension support is in beta. Apple does not expose Chromium's extension engine to third-party browsers, so APIs outside the WebExtensions subset may be unavailable.
 
 ---
 
@@ -113,6 +124,8 @@ git clone https://github.com/shadow-x78/teamx-adblock.git
 | **Microsoft Edge** | Chromium 111+ | ✅ Supported | `.crx` |
 | **Mozilla Firefox** | Gecko 140+ | ✅ WebExtensions | `.xpi` |
 | **Opera / Vivaldi** | Chromium 111+ | ✅ Supported | `.crx` |
+| **Titanium Browser (Android)** | Chromium (current) | ✅ Supported | `.crx` / `.zip` |
+| **Orion by Kagi (iOS/iPadOS)** | WebKit / WebExtensions | ⚠️ Manual (beta) | `.zip` |
 
 ---
 

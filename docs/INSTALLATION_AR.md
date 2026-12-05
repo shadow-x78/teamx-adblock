@@ -5,7 +5,7 @@
 [![Version](https://img.shields.io/badge/version-1.7.1-2563eb?style=for-the-badge&logo=semver)](../CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-dc2626?style=for-the-badge)](../LICENSE)
 ![Manifest](https://img.shields.io/badge/manifest-v3-16a34a?style=for-the-badge&logo=googlechrome)
-![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Brave%20%7C%20Edge-9333ea?style=for-the-badge&logo=googlechrome)
+![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Brave%20%7C%20Edge%20%7C%20Titanium%20%7C%20Orion-9333ea?style=for-the-badge&logo=googlechrome)
 
 </div>
 
@@ -20,9 +20,9 @@
 ## جدول المحتويات
 
 - [نظرة عامة](#نظرة-عامة)
-- [فيديو الشرح](#فيديو-الشرح)
 - [متصفحات كروميوم (كروم، بريف، إيدج، أوبرا)](#متصفحات-كروميوم)
-- [هواتف أندرويد (متصفح Kiwi)](#هواتف-أندرويد)
+- [هواتف أندرويد (متصفح Titanium)](#هواتف-أندرويد)
+- [الآيفون والآيباد (متصفح Orion من Kagi)](#آيفون-آيباد)
 - [متصفح موزيلا فايرفوكس (Mozilla Firefox)](#موزيلا-فايرفوكس)
 - [تحميل الكود المصدري](#تحميل-المصدر)
 - [مصفوفة توافق المتصفحات](#توافق-المتصفحات)
@@ -33,15 +33,6 @@
 ## نظرة عامة
 
 يمكنك تثبيت **TeamX - AdBlock** بسهولة على كافة المتصفحات الحديثة المبنية على محرك كروميوم أو محرك جيكو (فايرفوكس) سواء عبر ملفات التثبيت الجاهزة أو عبر الكود المصدري.
-
----
-
-<a id="فيديو-الشرح"></a>
-## فيديو الشرح
-
-<video src="https://github.com/user-attachments/assets/26e429e0-2202-436c-87e8-5f361f6f3d20" controls width="100%" style="max-width: 100%;">
-  <p>متصفحك لا يدعم تشغيل الفيديو المباشر. <a href="https://github.com/shadow-x78/teamx-adblock/blob/main/assets/videos/TeamX_AdBlock_Tutorial_AR.mp4">شاهد الفيديو على GitHub</a>.</p>
-</video>
 
 ---
 
@@ -62,19 +53,36 @@
 ---
 
 <a id="هواتف-أندرويد"></a>
-## هواتف أندرويد (متصفح Kiwi)
+## هواتف أندرويد (متصفح Titanium)
 
-لتثبيت الإضافة وحجب إعلانات أوليمبوس على هواتف أندرويد:
+لا يدعم متصفح كروم الرسمي على أندرويد تثبيت الإضافات. يوفر **Titanium Browser** نسخة كروميوم مفتوحة المصدر على محرك محدّث تقبل ملفات `.crx` المحلية والإضافات غير المحزومة:
 
-1. حمّل وثبّت **متصفح Kiwi** من [متجر Google Play](https://play.google.com/store/apps/details?id=com.kiwibrowser.browser).
+1. ثبّت **Titanium Browser** من [متجر Google Play](https://play.google.com/store/apps/details?id=io.github.jqssun.helium) أو حمّل ملف APK من [إصدارات GitHub](https://github.com/jqssun/android-titanium-browser/releases/latest).
 2. حمّل ملف [`TeamX-AdBlock.crx`](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.crx) إلى هاتفك.
-3. افتح متصفح Kiwi واكتب في شريط العناوين:
-   ```text
-   kiwi://extensions
-   ```
-4. فعّل مفتاح **وضع المطور**.
-5. اضغط على الزر **+(from .zip/.crx/.user.js)**.
-6. اختر ملف `TeamX-AdBlock.crx` من مجلد التنزيلات ليتم تفعيل الإضافة وحجب النوافذ فوراً.
+3. من المتصفح افتح قائمة **⋮** ← **Extensions** ← **Titanium** ← **Options** ← **Extension marketplaces** ← **Install from file**.
+4. اختر ملف `TeamX-AdBlock.crx` من مجلد التنزيلات وأكد التثبيت.
+5. افتح `fareeqx.com` وتأكد من تفعيل الإضافة من صفحة **Manage extensions**.
+
+إذا لم يتوفر خيار التثبيت من ملف في نسختك، فك ضغط ملف `.crx` إلى مجلد، ثم افتح `chrome://extensions` وفعّل **وضع المطور** واضغط **Load unpacked** واختر المجلد.
+
+> [!NOTE]
+> تتحدّث نسخ Google Play وGitHub تلقائياً وتقبل الترقية بينهما. ما زال متجر Play يستخدم معرّف الحزمة القديم `io.github.jqssun.helium`.
+
+---
+
+<a id="آيفون-آيباد"></a>
+## الآيفون والآيباد (متصفح Orion من Kagi)
+
+لا يمكن لأجهزة iOS وiPadOS تشغيل إضافات كروميوم. يوفّر متصفح **Orion من Kagi** واجهة WebExtensions فوق محرك WebKit، لذلك تُثبّت الإضافة من ملف `.zip`:
+
+1. ثبّت **متصفح Orion** من [متجر التطبيقات](https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200).
+2. حمّل ملف [`TeamX-AdBlock.zip`](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.zip) على الجهاز.
+3. من Orion اضغط **•••** ← **Settings** ← **Extensions** وفعّل خيار **Chrome extensions**.
+4. اضغط **•••** ← **Extensions** ← **+** وثبّت الإضافة من ملف `.zip` الذي حمّلته.
+5. افتح `fareeqx.com` وتأكد من تفعيل الإضافة.
+
+> [!NOTE]
+> دعم الإضافات في Orion ما زال تجريبياً. لا تتيح Apple لمحركات الإضافات الخاصة بكروميوم لمتصفحات الطرف الثالث، لذا قد تكون بعض الواجهات خارج نطاق WebExtensions غير متاحة.
 
 ---
 
@@ -118,6 +126,8 @@ git clone https://github.com/shadow-x78/teamx-adblock.git
 | **Brave Browser** | Chromium 111+ | ✅ مدعوم | `.crx` |
 | **Microsoft Edge** | Chromium 111+ | ✅ مدعوم | `.crx` |
 | **Opera / Vivaldi** | Chromium 111+ | ✅ مدعوم | `.crx` |
+| **Titanium Browser (أندرويد)** | Chromium (محدّث) | ✅ مدعوم | `.crx` / `.zip` |
+| **Orion من Kagi (iOS/iPadOS)** | WebKit / WebExtensions | ⚠️ يدوي (تجريبي) | `.zip` |
 
 ---
 

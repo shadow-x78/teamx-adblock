@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TeamX - AdBlock",
   "version": "1.7.1",
-  "description": "Comprehensive ad, banner, and popup blocker engineered exclusively for Olympus Staff (olympustaff.com)",
+  "description": "Comprehensive ad, banner, and popup blocker engineered exclusively for FareeqX (fareeqx.com)",
   "author": "shadow-x78",
   "homepage_url": "https://github.com/shadow-x78/teamx-adblock",
   "update_url": "https://raw.githubusercontent.com/shadow-x78/teamx-adblock/main/updates.xml",
@@ -27,8 +27,8 @@
     "tabs"
   ],
   "host_permissions": [
-    "https://olympustaff.com/*",
-    "https://*.olympustaff.com/*"
+    "https://fareeqx.com/*",
+    "https://*.fareeqx.com/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -65,8 +65,8 @@
   "content_scripts": [
     {
       "matches": [
-        "https://olympustaff.com/*",
-        "https://*.olympustaff.com/*"
+        "https://fareeqx.com/*",
+        "https://*.fareeqx.com/*"
       ],
       "js": [
         "shared.js",
@@ -76,8 +76,8 @@
     },
     {
       "matches": [
-        "https://olympustaff.com/*",
-        "https://*.olympustaff.com/*"
+        "https://fareeqx.com/*",
+        "https://*.fareeqx.com/*"
       ],
       "js": [
         "content.js"

@@ -6,12 +6,12 @@
 
 # TeamX - AdBlock
 
-Precision ad popup blocker engineered exclusively for Olympus Staff (`olympustaff.com`).
+Precision ad popup blocker engineered exclusively for FareeqX (`fareeqx.com`).
 
 [![Version](https://img.shields.io/badge/version-1.7.1-2563eb?style=for-the-badge&logo=semver)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-dc2626?style=for-the-badge)](LICENSE)
 ![Manifest](https://img.shields.io/badge/manifest-v3-16a34a?style=for-the-badge&logo=googlechrome)
-[![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Brave%20%7C%20Edge-9333ea?style=for-the-badge&logo=googlechrome)](https://github.com/shadow-x78/teamx-adblock)
+[![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Brave%20%7C%20Edge%20%7C%20Titanium%20%7C%20Orion-9333ea?style=for-the-badge&logo=googlechrome)](https://github.com/shadow-x78/teamx-adblock)
 [![Auto--Update](https://img.shields.io/badge/auto--update-enabled-059669?style=for-the-badge&logo=githubactions)](docs/AUTO_UPDATE.md)
 
 </div>
@@ -30,7 +30,7 @@ Precision ad popup blocker engineered exclusively for Olympus Staff (`olympustaf
 - [Comparison](#comparison)
 - [Target Scope](#target-scope)
 - [Features](#features)
-- [Video Tutorial](#video-tutorial)
+- [Versions & Downloads](#versions)
 - [Installation](#installation)
 - [Automatic Background Updates](#automatic-background-updates)
 - [Architecture](#architecture)
@@ -44,7 +44,7 @@ Precision ad popup blocker engineered exclusively for Olympus Staff (`olympustaf
 <a id="overview"></a>
 ## Overview
 
-**TeamX - AdBlock** is an ultra-fast, zero-overhead browser extension (Manifest V3) purpose-built to eliminate all advertisements, banners, popunders, and redirect popups on `olympustaff.com`.
+**TeamX - AdBlock** is an ultra-fast, zero-overhead browser extension (Manifest V3) purpose-built to eliminate all advertisements, banners, popunders, and redirect popups on `fareeqx.com`.
 
 Unlike generic ad blockers that inject heavy DOM filter lists and trigger anti-adblock detection, **TeamX - AdBlock** combines declarative network-level request blocking, surgical DOM cosmetic elimination, and deep engine-level hooks in the page's original execution environment (`world: "MAIN"`) at `document_start`. It neutralizes ad runners like `aclib`, removes sticky `#fixedban` banners, blocks popunder scripts, and bypasses anti-adblock detection scripts with zero layout shifts.
 
@@ -60,7 +60,7 @@ Unlike generic ad blockers that inject heavy DOM filter lists and trigger anti-a
 | Anti-adblock evasion | ❌ Triggers warning modal | ⚠️ Breaks reader DOM | ✅ **Silent automated probe bypass** |
 | Memory overhead | ~100-250 MB | ~30-60 MB | ✅ **< 1 MB (Zero overhead)** |
 | Site responsiveness | Slows reader/DOM | Moderate impact | ✅ **Native instantaneous speed** |
-| Browser support | Varies | Varies | ✅ **Chrome & Firefox Universal** |
+| Browser support | Varies | Varies | ✅ **Chrome, Firefox & Android Universal** |
 | Scoped strictly to site | ❌ Global rules | ⚠️ User-configured | ✅ **Domain-exclusive** |
 | Automatic background updates | ⚠️ Extension store | ⚠️ Manual scripts | ✅ **Native Omaha protocol** |
 
@@ -70,8 +70,8 @@ Unlike generic ad blockers that inject heavy DOM filter lists and trigger anti-a
 ## Target Scope
 
 The extension strictly activates on:
-- `https://olympustaff.com/*`
-- `https://*.olympustaff.com/*`
+- `https://fareeqx.com/*`
+- `https://*.fareeqx.com/*`
 
 It actively terminates and neutralizes:
 - **Popups & Redirects:** Intercepts `window.open` calls and click-hijacking listeners (`goodpics.net`, `/go/3343952`, ad campaigns).
@@ -88,21 +88,25 @@ It actively terminates and neutralizes:
 - ⚡ **Instant Execution:** Injected at `document_start` before page scripts initialize.
 - 🛡️ **Multi-Layered Protection:** Combines Declarative Net Request rules (`rules.json`), cosmetic CSS (`rules.css`), and JavaScript hooks (`content.js`).
 - 🛑 **Complete Ad Annihilation:** Zero in-page banners, zero floating bars, zero popunders, and zero click popups.
-- 🦊 **Universal Compatibility:** Full native support for Chromium (Chrome, Brave, Edge, Kiwi Browser) and Gecko (Mozilla Firefox 140+).
+- 🦊 **Universal Compatibility:** Full native support for Chromium (Chrome, Brave, Edge, Titanium Browser), Gecko (Mozilla Firefox 140+), and iPhone/iPad through Orion by Kagi.
 - 🔄 **Fully Automated Updates:** Built-in Omaha protocol support enables automatic silent background updates directly from GitHub.
-- 🎨 **Authentic Brand Iconography:** Custom vector-crafted brand shield designed around the official Olympus Staff TeamX identity.
+- 🎨 **Authentic Brand Iconography:** Custom vector-crafted brand shield designed around the official FareeqX TeamX identity.
 - 🪶 **Zero Dependencies:** Pure, clean, lightweight vanilla JavaScript without third-party libraries.
 
 ---
 
-<a id="video-tutorial"></a>
-## Video Tutorial
+<a id="versions"></a>
+## Versions & Downloads
 
-Step-by-step walkthrough demonstrating installation on **PC** (Google Chrome / Chromium) and **Mobile** (Kiwi Browser for Android):
+| Platform | Browser | Package | Download |
+| :--- | :--- | :---: | :--- |
+| Windows / macOS / Linux | Chrome, Brave, Edge, Opera, Vivaldi | `.crx` | [TeamX-AdBlock.crx](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.crx) |
+| Windows / macOS / Linux | Mozilla Firefox | `.xpi` | [TeamX-AdBlock.xpi](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.xpi) |
+| Android | Titanium Browser | `.crx` | [Titanium Browser](https://play.google.com/store/apps/details?id=io.github.jqssun.helium) · [Titanium APK](https://github.com/jqssun/android-titanium-browser/releases/latest) |
+| iPhone / iPad | Orion by Kagi | `.zip` | [Orion on the App Store](https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200) · [TeamX-AdBlock.zip](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.zip) |
 
-<video src="https://github.com/user-attachments/assets/275fd7df-f6fc-42b6-a293-3d121013b46d" controls width="100%" style="max-width: 100%;">
-  <p>Your browser does not support embedded HTML5 video. <a href="https://github.com/shadow-x78/teamx-adblock/blob/main/assets/videos/TeamX_AdBlock_Tutorial_EN.mp4">Open the video on GitHub</a>.</p>
-</video>
+> [!NOTE]
+> On Android, extensions are not supported by stock Chrome. **Titanium Browser** is an actively maintained, open-source Chromium build that installs local `.crx` files and loads unpacked extensions. iOS and iPadOS cannot run Chromium extensions, so iPhone support runs through **Orion by Kagi**, which loads WebExtensions on WebKit.
 
 ---
 
@@ -114,12 +118,22 @@ Step-by-step walkthrough demonstrating installation on **PC** (Google Chrome / C
 2. Open `chrome://extensions/` and enable **Developer mode**.
 3. Drag and drop the `.crx` file onto the page to install.
 
-### For Android (Kiwi Browser)
-1. Install **Kiwi Browser** from the [Google Play Store](https://play.google.com/store/apps/details?id=com.kiwibrowser.browser).
+### For Android (Titanium Browser)
+1. Install **Titanium Browser** from the [Google Play Store](https://play.google.com/store/apps/details?id=io.github.jqssun.helium) or sideload the APK from [GitHub Releases](https://github.com/jqssun/android-titanium-browser/releases/latest).
 2. Download [`TeamX-AdBlock.crx`](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.crx).
-3. Open `kiwi://extensions` in the address bar.
-4. Enable **Developer mode** toggle in the top-right.
-5. Tap **+(from .zip/.crx/.user.js)**, select the downloaded `.crx` file, and confirm.
+3. Open the **⋮** menu → **Extensions** → **Titanium** → **Options** → **Extension marketplaces** → **Install from file**.
+4. Select the downloaded `TeamX-AdBlock.crx` file and confirm.
+5. Open `fareeqx.com` and verify the extension is enabled under **Manage extensions**.
+
+### For iPhone and iPad (Orion by Kagi)
+1. Install **Orion Browser** from the [App Store](https://apps.apple.com/us/app/orion-browser-by-kagi/id1484498200).
+2. Download [`TeamX-AdBlock.zip`](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.zip) on the device.
+3. In Orion, tap **•••** → **Settings** → **Extensions** and enable **Chrome extensions**.
+4. Tap **•••** → **Extensions** → **+** and install the extension from the downloaded `.zip` file.
+5. Open `fareeqx.com` and confirm the extension is enabled.
+
+> [!NOTE]
+> Safari and Chrome on iOS cannot load extensions. Orion implements the WebExtensions API on WebKit, so support is beta and some desktop APIs may be unavailable.
 
 ### For Mozilla Firefox
 1. Download [`TeamX-AdBlock.xpi`](https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.xpi) from Releases.
@@ -148,7 +162,7 @@ For architectural and release details, read the [Auto-Update Documentation](docs
 
 ```mermaid
 flowchart TD
-    A[Browser navigates to olympustaff.com] --> B[Chrome loads content.js at document_start]
+    A[Browser navigates to fareeqx.com] --> B[Chrome loads content.js at document_start]
     B --> C[Execution World: MAIN]
     C --> D[Wrap window.open in Proxy / Hook]
     D --> E{Script calls window.open}
@@ -173,9 +187,6 @@ teamx-adblock/
 │   │   ├── teamx-adblock-banner.png     # English banner asset
 │   │   ├── teamx-adblock-banner-ar.png  # Arabic banner asset
 │   │   └── teamx-adblock-logo.png       # Master brand logo
-│   └── videos/
-│       ├── TeamX_AdBlock_Tutorial_AR.mp4   # Arabic tutorial video
-│       └── TeamX_AdBlock_Tutorial_EN.mp4   # English tutorial video
 ├── docs/
 │   ├── ARCHITECTURE.md          # Technical design & hook lifecycle
 │   ├── ARCHITECTURE_AR.md       # Arabic technical design
@@ -228,7 +239,7 @@ teamx-adblock/
 1. Fork the repository and create your branch (`feature/xyz`, `fix/xyz`).
 2. Maintain strict zero-dependency vanilla JavaScript standards.
 3. Commit as `teamx-adblock | <type>: <description>` (e.g. `teamx-adblock | feat: add rule`).
-4. Test compatibility directly against `olympustaff.com`.
+4. Test compatibility directly against `fareeqx.com`.
 5. Submit a Pull Request.
 
 Please review our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
