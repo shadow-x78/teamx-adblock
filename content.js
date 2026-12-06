@@ -358,7 +358,7 @@
       if (!proto || typeof proto.addEventListener !== "function") return;
       const original = proto.addEventListener;
 
-      proto.addEventListener = function (type, listener, options) {
+      proto.addEventListener = function (type, listener, _options) {
         if (
           (type === "click" || type === "mousedown" || type === "pointerdown") &&
           typeof listener === "function"

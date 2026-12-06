@@ -32,6 +32,12 @@ jobs:
             exit 1
           fi
 
+      - name: Install Development Tooling
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint JavaScript
+        run: npm run lint
+
       - name: Run Contract Tests
         run: node --test tests/*.test.js
 

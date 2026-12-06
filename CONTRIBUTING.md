@@ -51,6 +51,7 @@ Contributions to TeamX - AdBlock are welcome. Please note that this project is r
 <a id="verification-checklist"></a>
 ## Verification Checklist
 
+- [ ] `npm run lint` reports no errors.
 - [ ] `node --test tests/*.test.js` passes (shared contract tests).
 - [ ] Target domain scope strictly matches `fareeqx.com`.
 - [ ] Injected at `document_start` in `MAIN` execution world.

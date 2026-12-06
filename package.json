@@ -1,0 +1,13 @@
+{
+  "name": "teamx-adblock",
+  "version": "1.7.1",
+  "private": true,
+  "description": "Development tooling for the TeamX - AdBlock extension",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0"
+  }
+}
