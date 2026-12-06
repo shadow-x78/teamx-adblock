@@ -460,8 +460,10 @@
     }
   };
 
+  let lastPurgeAt = 0;
   const purge = () => {
     if (!active) return;
+    lastPurgeAt = performance.now();
 
     let removed = 0;
     for (const selector of adSelectors) {
@@ -487,6 +489,7 @@
     restorePage();
   };
 
+  const purgeIntervalMs = 100;
   let scheduled = false;
   const schedulePurge = () => {
     if (scheduled) return;
@@ -495,7 +498,9 @@
       scheduled = false;
       purge();
     };
-    requestAnimationFrame(run);
+    const wait = Math.max(0, purgeIntervalMs - (performance.now() - lastPurgeAt));
+    if (wait === 0) requestAnimationFrame(run);
+    else setTimeout(run, wait);
   };
 
   purge();
