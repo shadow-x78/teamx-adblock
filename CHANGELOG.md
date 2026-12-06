@@ -5,6 +5,46 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.8.0] - 2026-12-06
+
+### Added
+- test: add a zero-dependency contract suite (`tests/contract.test.js`) that
+  loads `shared.js` in a `vm` context and covers the target host, the JSON
+  attribute handoff, the ad-network regexes, `coerceEnabled`, and storage
+  defaults. The release workflow runs it before packaging.
+- chore: add ESLint 10 with a flat config as a dev-only dependency, a committed
+  lockfile, and CI wiring. The extension itself still ships with zero runtime
+  dependencies.
+
+### Fixed
+- fix: stop the release job from listing the signed CRX when
+  `CRX_PRIVATE_KEY` is absent; the CRX upload is now a separate guarded step,
+  so ZIP and XPI still publish on a fork or after key rotation.
+- fix: reset the popup update label to idle on a language switch when no check
+  is running, so the row no longer keeps the previous language's status text.
+- fix: rename the `setUpdateState` parameter so it no longer shadows the popup
+  state object.
+- fix: drop the misleading `browser_specific_settings.gecko.update_url`.
+  Firefox consumes a JSON update manifest and needs an AMO-signed XPI; the
+  shipped XPI is unsigned and manual. Chromium self-hosted updates remain on
+  the root `update_url` and are documented as Linux-only.
+- fix: cap the content-script purge at one full-DOM pass per 100 ms while
+  keeping a guaranteed trailing pass, instead of scanning on every animation
+  frame during ad-script churn.
+- fix: declare the unused `options` parameter of the `addEventListener` hook as
+  `_options`, matching the lint rules without a behavior change.
+
+### Changed
+- docs: retarget the project to `fareeqx.com` and update the platform guides
+  (Chrome, Firefox, Titanium Browser on Android, Orion on iPhone/iPad). The
+  demo videos are removed.
+- docs: align the supported-versions table and the release artifact list with
+  the shipped build, refresh the auto-update guides, and document the real
+  self-hosted update scope.
+- chore: end `.gitattributes` with a newline as `.editorconfig` requires.
+- Version bumped to 1.8.0 across `manifest.json`, `updates.xml`,
+  `package.json`, and the documentation badges.
+
 ## [v1.7.1] - 2026-11-19
 
 ### Changed
