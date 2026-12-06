@@ -51,6 +51,7 @@ Contributions to TeamX - AdBlock are welcome. Please note that this project is r
 <a id="verification-checklist"></a>
 ## Verification Checklist
 
+- [ ] `node --test tests/*.test.js` passes (shared contract tests).
 - [ ] Target domain scope strictly matches `fareeqx.com`.
 - [ ] Injected at `document_start` in `MAIN` execution world.
 - [ ] Known malicious ad popup domains (`goodpics.net`, `/go/3343952`) are fully suppressed.
