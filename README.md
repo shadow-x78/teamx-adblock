@@ -89,7 +89,7 @@ It actively terminates and neutralizes:
 - 🛡️ **Multi-Layered Protection:** Combines Declarative Net Request rules (`rules.json`), cosmetic CSS (`rules.css`), and JavaScript hooks (`content.js`).
 - 🛑 **Complete Ad Annihilation:** Zero in-page banners, zero floating bars, zero popunders, and zero click popups.
 - 🦊 **Universal Compatibility:** Full native support for Chromium (Chrome, Brave, Edge, Titanium Browser), Gecko (Mozilla Firefox 140+), and iPhone/iPad through Orion by Kagi.
-- 🔄 **Fully Automated Updates:** Built-in Omaha protocol support enables automatic silent background updates directly from GitHub.
+- 🔄 **Automated Updates on Linux:** Built-in Omaha protocol support lets Linux Chrome installations poll the manifest and install signed updates from GitHub without manual steps.
 - 🎨 **Authentic Brand Iconography:** Custom vector-crafted brand shield designed around the official FareeqX TeamX identity.
 - 🪶 **Zero Dependencies:** Pure, clean, lightweight vanilla JavaScript without third-party libraries.
 
@@ -150,8 +150,8 @@ Read detailed steps in the [Installation Guide](docs/INSTALLATION.md).
 This extension integrates Google's official **Autoupdate Protocol**:
 
 - **Manifest Declaration:** Points to the repository's [`updates.xml`](updates.xml).
-- **Silent Background Checks:** Your browser periodically polls GitHub raw content in the background.
-- **Zero-Touch Upgrades:** When a new version is released, Chrome pulls the signed `.crx`, verifies cryptographic signatures, and seamlessly updates the extension with zero user interaction needed.
+- **Silent Background Checks:** Chrome on Linux, where self-hosted extensions are supported, polls the manifest every few hours.
+- **Signed Upgrades:** Chrome downloads the newer signed `.crx`, verifies its signature against the installed key, and installs it without user interaction. Windows and macOS do not auto-update a manually installed CRX.
 
 For architectural and release details, read the [Auto-Update Documentation](docs/AUTO_UPDATE.md).
 

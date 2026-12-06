@@ -76,41 +76,40 @@ sequenceDiagram
 
 ### في `manifest.json`:
 ```json
-"update_url": "https://raw.githubusercontent.com/shadow-x78/teamx-adblock/main/updates.xml",
-"browser_specific_settings": {
-  "gecko": {
-    "update_url": "https://raw.githubusercontent.com/shadow-x78/teamx-adblock/main/updates.xml"
-  }
-}
+"update_url": "https://raw.githubusercontent.com/shadow-x78/teamx-adblock/main/updates.xml"
 ```
-يقرأ كروميوم المفتاح الجذري، بينما يتجاهله Firefox ويقرأ مفتاح `browser_specific_settings.gecko` بدلاً منه.
+يقرأ كروميوم المفتاح الجذري `update_url` ويتوقع ملف Omaha بصيغة XML في `updates.xml`.
+
+لا يستخدم فايرفوكس صيغة Omaha. قناة تحديثه تحتاج ملف JSON يُقدَّم عبر HTTPS وملف XPI موقّعاً من Mozilla. هذا المستودع ينشر ملف XPI غير موقّع للتحميل اليدوي، لذلك لا يُعلَن `browser_specific_settings.gecko.update_url`؛ فالإصدار الموزّع يدوياً لفايرفوكس لا يمكنه التحديث التلقائي دون توقيع من AMO.
 
 ### في `updates.xml`:
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
 <gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>
   <app appid='cnefeiflkeegmadihlfffchlmnmfedmd'>
-    <updatecheck codebase='https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.crx' version='1.4.0' />
+    <updatecheck codebase='https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.crx' version='1.7.1' />
   </app>
 </gupdate>
 ```
+
+التحديث الذاتي الاستضافة ميزة خاصة بكروم على لينكس. ملف CRX يُسحب يدوياً إلى كروم على ويندوز أو ماك لا يتحدّث تلقائياً؛ تلك المنصات تحتاج متجر كروم أو سياسة مؤسسية. على لينكس يفحص كروم `update_url` كل بضع ساعات، ويحمّل الـ CRX الأحدث، ويتحقق من توقيعه بنفس المفتاح.
 
 ---
 
 <a id="إطلاق-إصدار"></a>
 ## إطلاق إصدار جديد للمستخدمين
 
-عند رغبتك في نشر تحديث ليصل تلقائياً إلى كافة المستخدمين:
+عند رغبتك في نشر تحديث:
 
-1. ارفع رقم الإصدار في `manifest.json` (مثلاً من `"1.3.0"` إلى `"1.4.0"`).
-2. ارفع رقم الإصدار في `updates.xml` إلى نفس القيمة (`version='1.4.0'`).
+1. ارفع رقم الإصدار في `manifest.json` (مثلاً من `"1.7.1"` إلى `"1.8.0"`).
+2. ارفع رقم الإصدار في `updates.xml` إلى نفس القيمة (`version='1.8.0'`).
 3. احزم ملف الـ `.crx` الجديد بالمفتاح الخاص:
    ```bash
    google-chrome --pack-extension=. --pack-extension-key=<path-outside-repo>/TeamX-AdsBlock.pem
    ```
-4. ارفع التغييرات إلى GitHub واصنع Release جديداً بالوسم `v1.4.0` وارفق ملف `TeamX-AdBlock.crx`.
+4. ارفع التغييرات إلى GitHub واصنع Release جديداً بالوسم `v1.8.0` وارفق ملف `TeamX-AdBlock.crx`.
 
-خلال ساعات قليلة، سيقوم متصفح كروم لدى جميع المستخدمين بسحب التحديث وتثبيته في الخلفية فوراً وبدون أي تدخل يدوي!
+بعد النشر، تسحب إصدارات كروم التي تعتمد `update_url` التحديث خلال ساعات دون تدخل يدوي. أما مستخدمو فايرفوكس فيعيدون تحميل ملف XPI الجديد يدوياً.
 
 ---
 

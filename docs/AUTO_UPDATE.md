@@ -76,24 +76,23 @@ In Chromium browsers, an extension's ID is deterministically computed from the p
 
 ### In `manifest.json`:
 ```json
-"update_url": "https://raw.githubusercontent.com/shadow-x78/teamx-adblock/main/updates.xml",
-"browser_specific_settings": {
-  "gecko": {
-    "update_url": "https://raw.githubusercontent.com/shadow-x78/teamx-adblock/main/updates.xml"
-  }
-}
+"update_url": "https://raw.githubusercontent.com/shadow-x78/teamx-adblock/main/updates.xml"
 ```
-Chromium reads the root key; Firefox ignores it and reads the `browser_specific_settings.gecko` key instead.
+Chromium reads the root `update_url` key and expects the Omaha XML document in `updates.xml`.
+
+Firefox does not consume the Omaha format. Its own update channel needs a JSON manifest served over HTTPS and a Mozilla-signed XPI. This repository publishes an unsigned XPI for manual loading, so no `browser_specific_settings.gecko.update_url` is declared; a self-distributed Firefox build cannot auto-update without AMO signing.
 
 ### In `updates.xml`:
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
 <gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>
   <app appid='cnefeiflkeegmadihlfffchlmnmfedmd'>
-    <updatecheck codebase='https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.crx' version='1.4.0' />
+    <updatecheck codebase='https://github.com/shadow-x78/teamx-adblock/releases/latest/download/TeamX-AdBlock.crx' version='1.7.1' />
   </app>
 </gupdate>
 ```
+
+Self-hosted updates are a Linux Chrome feature. A CRX dropped into Chrome on Windows or macOS is not auto-updated by the browser; those platforms require the Chrome Web Store or enterprise policy. On Linux, Chrome checks the manifest `update_url` every few hours, downloads the newer CRX, and verifies that it is signed with the same key.
 
 ---
 
@@ -102,19 +101,19 @@ Chromium reads the root key; Firefox ignores it and reads the `browser_specific_
 
 When deploying an update to all users:
 
-1. Increment the `"version"` field in `manifest.json` (e.g. from `"1.3.0"` to `"1.4.0"`).
-2. Increment the `version` attribute in `updates.xml` to match (`version='1.4.0'`).
+1. Increment the `"version"` field in `manifest.json` (e.g. from `"1.7.1"` to `"1.8.0"`).
+2. Increment the `version` attribute in `updates.xml` to match (`version='1.8.0'`).
 3. Commit and push your changes to GitHub:
    ```bash
-   git commit -m "teamx-adblock | v1.4.0 | release: update ad filter rules"
+   git commit -m "teamx-adblock | v1.8.0 | release: update ad filter rules"
    ```
 4. Pack the new `.crx` file:
    ```bash
    google-chrome --pack-extension=. --pack-extension-key=<path-outside-repo>/TeamX-AdsBlock.pem
    ```
-5. Create a new GitHub Release with the tag `v1.4.0` and upload the generated `TeamX-AdBlock.crx`.
+5. Create a new GitHub Release with the tag `v1.8.0` and upload the generated `TeamX-AdBlock.crx`.
 
-Once published, all users' Chrome browsers will automatically pull the update within hours without requiring any manual clicks or intervention!
+Once published, Chrome installations that honor the manifest `update_url` pull the update within hours without manual clicks. Firefox users must reload the new XPI manually.
 
 ---
 

@@ -61,7 +61,7 @@ Please include:
 - **Execution Context:** The extension runs in `MAIN` world at `document_start` to intercept `window.open`. It does not store user data, transmit network telemetry, or inspect credentials.
 - **Signing Key:** the CRX private key is never committed. It is ignored by name (`TeamX-AdsBlock.pem`) and by extension (`.pem`, `.key`, `.p12`, `.pfx`), CI reads it from the `CRX_PRIVATE_KEY` secret, and the release workflow fails if a key file becomes tracked. A local copy inside the working tree is ignored by git and must never be pushed.
 
-- **Auto-Updates:** Chromium verifies every `.crx` update against the extension's public key; the extension ID `cnefeiflkeegmadihlfffchlmnmfedmd` is derived from that key, so a package signed with a different key is rejected. The Firefox package updates through `browser_specific_settings.gecko.update_url` and must carry a valid Mozilla signature when distributed through AMO.
+- **Auto-Updates:** Chromium verifies every `.crx` update against the extension's public key; the extension ID `cnefeiflkeegmadihlfffchlmnmfedmd` is derived from that key, so a package signed with a different key is rejected. Self-hosted auto-updates apply to Linux Chrome installations that honor `update_url`. Firefox does not consume the Omaha manifest; the distributed XPI is unsigned, must be loaded manually, and has no `gecko.update_url` until an AMO-signed build exists.
 
 ---
 
