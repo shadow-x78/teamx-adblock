@@ -70,14 +70,20 @@ const TeamXContract = (() => {
     "iframe[src*='odpktokz']",
     "script[src*='acscdn']",
     "script[src*='teethesmitsvah']",
-    "script[id='aclib']"
+    "script[src*='hdbtop']",
+    "script[src*='uuidksinc']",
+    "iframe[src*='hdbtop']",
+    "iframe[src*='uuidksinc']",
+    "script[id='aclib']",
+    ".ofryqs457658",
+    "[class*='ofryqs']"
   ]);
 
   const probeHostPattern =
-    /doubleclick|googlesyndication|pagead2|google_ad|ads\.twitter|advertising\.yahoo|ads\.yahoo|adn\.ebay|ad\.mail\.ru|juicyads|adcash|propeller|monetag|adsterra|popads|goodpics|acscdn/i;
+    /doubleclick|googlesyndication|pagead2|google_ad|ads\.twitter|advertising\.yahoo|ads\.yahoo|adn\.ebay|ad\.mail\.ru|juicyads|adcash|propeller|monetag|adsterra|popads|goodpics|acscdn|hdbtop|uuidksinc/i;
 
   const listenerPattern =
-    /goodpics\.net|\/go\/3343952|lastOpened|intervalSeconds|teethesmitsvah/i;
+    /goodpics\.net|\/go\/3343952|lastOpened|intervalSeconds|teethesmitsvah|uuidksinc/i;
 
   const siteHost = "fareeqx.com";
 
