@@ -52,3 +52,28 @@ test("storage defaults keep protection on and Arabic first", () => {
   assert.equal(contract.storage.keys.enabled, "enabled");
   assert.equal(contract.storage.keys.lang, "lang");
 });
+
+test("remote rules merge into the handoff with host and regex sanitisation", () => {
+  const base = contract.handoff();
+  const merged = contract.mergedHandoff(base, {
+    version: "2026-12-28.1",
+    blockedDomains: ["hdbtop.com", "*.uuidksinc.net", "not a host", "fareeqx.com", "x.fareeqx.com"],
+    adSelectors: [".ofryqs457658", 42, "", "a\nb"],
+    noticeMarkers: ["new marker"],
+    probeHostPattern: "hdbtop",
+    listenerPattern: "("
+  });
+
+  assert.ok(merged.adSelectors.includes(".ofryqs457658"));
+  assert.equal(merged.adSelectors.includes(42), false);
+  assert.ok(merged.noticeMarkers.includes("new marker"));
+  assert.ok(new RegExp(merged.probeHostPattern, "i").test("https://hdbtop.com/code/ofryqs457658"));
+  assert.equal(merged.listenerPattern, base.listenerPattern);
+
+  const normalized = contract.normalizeRemote({
+    version: "2026-12-28.1",
+    blockedDomains: ["hdbtop.com", "*.uuidksinc.net", "bad host", "fareeqx.com", "a.fareeqx.com"]
+  });
+  assert.deepEqual([...normalized.blockedDomains], ["hdbtop.com", "uuidksinc.net"]);
+  assert.equal(contract.sanitizeDomains("nope").length, 0);
+});

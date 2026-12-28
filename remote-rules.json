@@ -1,0 +1,16 @@
+{
+  "version": "2026-12-28.1",
+  "blockedDomains": [
+    "hdbtop.com",
+    "uuidksinc.net"
+  ],
+  "adSelectors": [
+    ".ofryqs457658",
+    "[class*='ofryqs']",
+    "script[src*='hdbtop']",
+    "iframe[src*='uuidksinc']"
+  ],
+  "noticeMarkers": [],
+  "probeHostPattern": "hdbtop|uuidksinc",
+  "listenerPattern": "uuidksinc"
+}

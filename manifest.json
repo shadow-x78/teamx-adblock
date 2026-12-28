@@ -21,13 +21,15 @@
     }
   },
   "permissions": [
+    "alarms",
     "declarativeNetRequest",
     "storage",
     "tabs"
   ],
   "host_permissions": [
     "https://fareeqx.com/*",
-    "https://*.fareeqx.com/*"
+    "https://*.fareeqx.com/*",
+    "https://raw.githubusercontent.com/*"
   ],
   "background": {
     "service_worker": "background.js",

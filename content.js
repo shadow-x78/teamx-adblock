@@ -82,8 +82,16 @@
     return;
   }
 
-  const { attrs, stateValues, noticeMarkers, probe, timing, adSelectors } = contract;
-  const { overlay, probeHostPattern, listenerPattern, trustedHosts } = contract;
+  const { attrs, stateValues, trustedHosts } = contract;
+  const rules = {
+    noticeMarkers: contract.noticeMarkers,
+    probe: contract.probe,
+    timing: contract.timing,
+    adSelectors: contract.adSelectors,
+    overlay: contract.overlay,
+    probeHostPattern: contract.probeHostPattern,
+    listenerPattern: contract.listenerPattern
+  };
   const isTrustedHost = (host) => {
     const name = String(host || "").toLowerCase();
     return trustedHosts.some((allowed) => name === allowed || name.endsWith("." + allowed));
@@ -92,7 +100,7 @@
   const enabled = await watchAttribute(
     attrs.enabled,
     (raw) => parseEnabled(raw, stateValues),
-    timing.stateDeadlineMs
+    contract.timing.stateDeadlineMs
   );
   if (enabled === false) return;
 
@@ -113,7 +121,7 @@
   const containsNotice = (value) => {
     if (!value) return false;
     const text = String(value);
-    return noticeMarkers.some((marker) => text.includes(marker));
+    return rules.noticeMarkers.some((marker) => text.includes(marker));
   };
 
   const step = (fn) => {
@@ -237,7 +245,7 @@
           } catch (e) {
             reportError(e);
           }
-        }, timing.fakeImageDelayMs);
+        }, rules.timing.fakeImageDelayMs);
       };
 
       const ImageHook = function (width, height) {
@@ -250,7 +258,7 @@
               return nativeSrc.get.call(img);
             },
             set: function (value) {
-              if (typeof value === "string" && probeHostPattern.test(value)) {
+              if (typeof value === "string" && rules.probeHostPattern.test(value)) {
                 fakeLoad(img);
                 return;
               }
@@ -267,7 +275,7 @@
           try {
             const originalSetAttribute = img.setAttribute;
             img.setAttribute = function (name, value) {
-              if (String(name).toLowerCase() === "src" && probeHostPattern.test(String(value))) {
+              if (String(name).toLowerCase() === "src" && rules.probeHostPattern.test(String(value))) {
                 fakeLoad(img);
                 return undefined;
               }
@@ -326,7 +334,7 @@
         try {
           const style = el.getAttribute && el.getAttribute("style");
           verdict =
-            !!style && probe.styleNeedles.every((needle) => style.includes(needle));
+            !!style && rules.probe.styleNeedles.every((needle) => style.includes(needle));
         } catch (_) {
           verdict = false;
         }
@@ -338,7 +346,7 @@
         configurable: true,
         enumerable: heightDesc.enumerable,
         get() {
-          if (isProbe(this)) return probe.height;
+          if (isProbe(this)) return rules.probe.height;
           return heightDesc.get.call(this);
         }
       });
@@ -347,7 +355,7 @@
         configurable: true,
         enumerable: widthDesc.enumerable,
         get() {
-          if (isProbe(this)) return probe.width;
+          if (isProbe(this)) return rules.probe.width;
           return widthDesc.get.call(this);
         }
       });
@@ -365,7 +373,7 @@
         ) {
           try {
             const source = window.Function.prototype.toString.call(listener);
-            if (listenerPattern.test(source)) {
+            if (rules.listenerPattern.test(source)) {
               reportError(new Error("blocked ad click listener"));
               return;
             }
@@ -406,10 +414,10 @@
   const isBlockingOverlay = (el) => {
     if (!el || el.nodeType !== 1) return false;
     if (el === document.body || el === document.documentElement) return false;
-    if (overlay.idPattern.test(el.id || "")) return true;
+    if (rules.overlay.idPattern.test(el.id || "")) return true;
 
     const text = el.textContent || "";
-    if (!noticeMarkers.some((marker) => text.includes(marker))) return false;
+    if (!rules.noticeMarkers.some((marker) => text.includes(marker))) return false;
 
     let style;
     try {
@@ -419,7 +427,7 @@
     }
     const positioned = style.position === "fixed" || style.position === "absolute";
     const zIndex = parseInt(style.zIndex, 10);
-    if (!positioned || !Number.isFinite(zIndex) || zIndex < overlay.minZIndex) return false;
+    if (!positioned || !Number.isFinite(zIndex) || zIndex < rules.overlay.minZIndex) return false;
 
     let rect;
     try {
@@ -427,10 +435,10 @@
     } catch (_) {
       return false;
     }
-    if (rect.width < window.innerWidth * overlay.minWidthRatio) return false;
-    if (rect.height < window.innerHeight * overlay.minHeightRatio) return false;
+    if (rect.width < window.innerWidth * rules.overlay.minWidthRatio) return false;
+    if (rect.height < window.innerHeight * rules.overlay.minHeightRatio) return false;
 
-    return !el.querySelector(overlay.contentSelector);
+    return !el.querySelector(rules.overlay.contentSelector);
   };
 
   const removeBlockOverlays = () => {
@@ -438,7 +446,7 @@
     if (!body) return;
 
     const bodyText = body.textContent || "";
-    if (!noticeMarkers.some((marker) => bodyText.includes(marker))) return;
+    if (!rules.noticeMarkers.some((marker) => bodyText.includes(marker))) return;
 
     for (const el of Array.from(document.querySelectorAll("body *"))) {
       if (el.isConnected && isBlockingOverlay(el)) removeElement(el);
@@ -460,15 +468,65 @@
     }
   };
 
+  const learnAttr = "data-teamx-learn";
+  const learnAllowlist = new Set([
+    "googletagmanager.com",
+    "google.com",
+    "gstatic.com",
+    "jsdelivr.net",
+    "discordapp.com",
+    "imgur.com",
+    "tiktok.com",
+    "facebook.com",
+    "x.com",
+    "twitter.com"
+  ]);
+  const learnedPending = new Set();
+
+  const collectLearnHosts = (el) => {
+    if (!el || typeof el.querySelectorAll !== "function") return;
+    const nodes = [];
+    try {
+      if (el.matches && el.matches("script[src], iframe[src]")) nodes.push(el);
+      for (const node of el.querySelectorAll("script[src], iframe[src]")) nodes.push(node);
+    } catch (_) {
+      return;
+    }
+    for (const node of nodes) {
+      try {
+        const host = new URL(node.src, location.href).hostname.toLowerCase();
+        if (!host || host === location.hostname) continue;
+        if (learnAllowlist.has(host)) continue;
+        if (trustedHosts.some((allowed) => host === allowed || host.endsWith("." + allowed))) continue;
+        if (!/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(host)) continue;
+        learnedPending.add(host);
+      } catch (_) {}
+    }
+  };
+
+  const flushLearnedHosts = () => {
+    if (!learnedPending.size) return;
+    const domains = [...learnedPending].slice(0, 50);
+    learnedPending.clear();
+    try {
+      document.documentElement.setAttribute(learnAttr, JSON.stringify(domains));
+    } catch (_) {}
+  };
+
   let lastPurgeAt = 0;
   const purge = () => {
     if (!active) return;
     lastPurgeAt = performance.now();
 
     let removed = 0;
-    for (const selector of adSelectors) {
-      for (const el of document.querySelectorAll(selector)) {
-        if (removeElement(el)) removed += 1;
+    for (const selector of rules.adSelectors) {
+      try {
+        for (const el of document.querySelectorAll(selector)) {
+          collectLearnHosts(el);
+          if (removeElement(el)) removed += 1;
+        }
+      } catch (e) {
+        reportError(e);
       }
     }
     countBlocked(removed);
@@ -479,12 +537,14 @@
           continue;
         }
         if ((el.textContent || "").trim() !== "") continue;
+        collectLearnHosts(el);
         removeElement(el);
       } catch (e) {
         reportError(e);
       }
     }
 
+    flushLearnedHosts();
     removeBlockOverlays();
     restorePage();
   };
@@ -504,6 +564,27 @@
   };
 
   purge();
+
+  try {
+    const applyContractAttribute = () => {
+      const next = parseContract(document.documentElement.getAttribute(ATTR_CONTRACT));
+      if (!next || next.attrs.contract !== ATTR_CONTRACT) return;
+      rules.noticeMarkers = next.noticeMarkers;
+      rules.adSelectors = next.adSelectors;
+      rules.overlay = next.overlay;
+      rules.probeHostPattern = next.probeHostPattern;
+      rules.listenerPattern = next.listenerPattern;
+      schedulePurge();
+    };
+    const contractWatcher = new MutationObserver(applyContractAttribute);
+    contractWatcher.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: [ATTR_CONTRACT]
+    });
+    applyContractAttribute();
+  } catch (e) {
+    reportError(e);
+  }
 
   try {
     const observer = new MutationObserver(schedulePurge);

@@ -13,13 +13,16 @@ const TeamXContract = (() => {
   const stateValues = Object.freeze({ on: "1", off: "0" });
 
   const messages = Object.freeze({
-    count: "teamx:count"
+    count: "teamx:count",
+    learn: "teamx:learn"
   });
 
   const storage = Object.freeze({
     keys: Object.freeze({
       enabled: "enabled",
-      lang: "lang"
+      lang: "lang",
+      filters: "remoteFilters",
+      learned: "learnedDomains"
     }),
     defaults: Object.freeze({
       enabled: true,
@@ -89,6 +92,88 @@ const TeamXContract = (() => {
 
   const coerceEnabled = (value) => value !== false;
 
+  const hostPattern = /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+
+  const sanitizeDomains = (value, limit = 200) => {
+    const out = [];
+    const seen = new Set();
+    if (!Array.isArray(value)) return out;
+    for (const item of value) {
+      if (typeof item !== "string") continue;
+      const host = item.trim().toLowerCase().replace(/^\*\./, "").replace(/^\./, "");
+      if (!hostPattern.test(host)) continue;
+      if (host === siteHost || host.endsWith("." + siteHost)) continue;
+      if (seen.has(host)) continue;
+      seen.add(host);
+      out.push(host);
+      if (out.length >= limit) break;
+    }
+    return out;
+  };
+
+  const sanitizeSelectors = (value, limit = 120) => {
+    const out = [];
+    const seen = new Set();
+    if (!Array.isArray(value)) return out;
+    for (const item of value) {
+      if (typeof item !== "string") continue;
+      const selector = item.trim();
+      if (!selector || selector.length > 200 || /[\r\n]/.test(selector)) continue;
+      if (seen.has(selector)) continue;
+      seen.add(selector);
+      out.push(selector);
+      if (out.length >= limit) break;
+    }
+    return out;
+  };
+
+  const sanitizeRegexSource = (value) => {
+    if (typeof value !== "string") return "";
+    const source = value.trim();
+    if (!source || source.length > 300) return "";
+    try {
+      new RegExp(source, "i");
+    } catch (_) {
+      return "";
+    }
+    return source;
+  };
+
+  const normalizeRemote = (raw) => {
+    const source = raw && typeof raw === "object" ? raw : {};
+    return Object.freeze({
+      version: typeof source.version === "string" ? source.version.slice(0, 40) : "",
+      blockedDomains: Object.freeze(sanitizeDomains(source.blockedDomains)),
+      adSelectors: Object.freeze(sanitizeSelectors(source.adSelectors)),
+      noticeMarkers: Object.freeze(
+        Array.isArray(source.noticeMarkers)
+          ? source.noticeMarkers.filter((m) => typeof m === "string" && m.length > 1 && m.length < 200).slice(0, 40)
+          : []
+      ),
+      probeHostPattern: sanitizeRegexSource(source.probeHostPattern),
+      listenerPattern: sanitizeRegexSource(source.listenerPattern)
+    });
+  };
+
+  const appendPattern = (base, extra) => (extra ? `${base}|(?:${extra})` : base);
+
+  const mergedHandoff = (base, remote) => {
+    const extra = normalizeRemote(remote);
+    return {
+      ...base,
+      adSelectors: [
+        ...base.adSelectors,
+        ...extra.adSelectors.filter((selector) => !base.adSelectors.includes(selector))
+      ],
+      noticeMarkers: [
+        ...base.noticeMarkers,
+        ...extra.noticeMarkers.filter((marker) => !base.noticeMarkers.includes(marker))
+      ],
+      probeHostPattern: appendPattern(base.probeHostPattern, extra.probeHostPattern),
+      listenerPattern: appendPattern(base.listenerPattern, extra.listenerPattern)
+    };
+  };
+
   const handoff = () =>
     Object.freeze({
       attrs,
@@ -118,6 +203,9 @@ const TeamXContract = (() => {
     timing,
     siteHost,
     coerceEnabled,
+    sanitizeDomains,
+    normalizeRemote,
+    mergedHandoff,
     handoff
   });
 })();

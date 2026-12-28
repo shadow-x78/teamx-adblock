@@ -12,6 +12,8 @@ const browserGlobals = {
   HTMLImageElement: "readonly",
   Image: "readonly",
   URL: "readonly",
+  AbortController: "readonly",
+  location: "readonly",
   Proxy: "readonly",
   WeakMap: "readonly",
   Intl: "readonly",

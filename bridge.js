@@ -4,15 +4,22 @@
 (() => {
   "use strict";
 
-  const { attrs, stateValues, messages, storage, coerceEnabled, handoff } = TeamXContract;
+  const { attrs, stateValues, messages, storage, coerceEnabled, handoff, mergedHandoff } =
+    TeamXContract;
   const { keys, defaults } = storage;
 
   const root = document.documentElement;
   if (!root) return;
 
-  try {
-    root.setAttribute(attrs.contract, JSON.stringify(handoff()));
-  } catch (_) {}
+  const baseContract = handoff();
+
+  const publishContract = (remote) => {
+    try {
+      root.setAttribute(attrs.contract, JSON.stringify(mergedHandoff(baseContract, remote)));
+    } catch (_) {}
+  };
+
+  publishContract(null);
 
   const publish = (enabled) => {
     try {
@@ -20,22 +27,35 @@
     } catch (_) {}
   };
 
-  try {
-    chrome.storage.local.get({ [keys.enabled]: defaults.enabled }, (state) => {
-      if (chrome.runtime.lastError) {
-        publish(defaults.enabled);
-        return;
-      }
-      publish(coerceEnabled(state[keys.enabled]));
-    });
-  } catch (_) {
-    publish(defaults.enabled);
-  }
+  const readState = () => {
+    try {
+      chrome.storage.local.get(
+        { [keys.enabled]: defaults.enabled, [keys.filters]: null },
+        (state) => {
+          if (chrome.runtime.lastError || !state) {
+            publish(defaults.enabled);
+            return;
+          }
+          publish(coerceEnabled(state[keys.enabled]));
+          publishContract(state[keys.filters]);
+        }
+      );
+    } catch (_) {
+      publish(defaults.enabled);
+    }
+  };
+
+  readState();
 
   try {
     chrome.storage.onChanged.addListener((changes, area) => {
-      if (area !== "local" || !changes[keys.enabled]) return;
-      publish(coerceEnabled(changes[keys.enabled].newValue));
+      if (area !== "local") return;
+      if (changes[keys.enabled]) {
+        publish(coerceEnabled(changes[keys.enabled].newValue));
+      }
+      if (changes[keys.filters]) {
+        publishContract(changes[keys.filters].newValue);
+      }
     });
   } catch (_) {}
 
@@ -48,4 +68,24 @@
     });
   } catch (_) {}
 
+  try {
+    const learnObserver = new MutationObserver(() => {
+      const raw = root.getAttribute("data-teamx-learn");
+      if (!raw) return;
+      root.removeAttribute("data-teamx-learn");
+      let domains;
+      try {
+        domains = JSON.parse(raw);
+      } catch (_) {
+        return;
+      }
+      try {
+        chrome.runtime.sendMessage({ type: messages.learn, domains });
+      } catch (_) {}
+    });
+    learnObserver.observe(root, {
+      attributes: true,
+      attributeFilter: ["data-teamx-learn"]
+    });
+  } catch (_) {}
 })();
