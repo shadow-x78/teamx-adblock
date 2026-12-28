@@ -8,7 +8,7 @@
 
 مانع النوافذ المنبثقة فائق السرعة المخصص لموقع FareeqX (`fareeqx.com`).
 
-[![Version](https://img.shields.io/badge/version-1.8.0-2563eb?style=for-the-badge&logo=semver)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.9.0-2563eb?style=for-the-badge&logo=semver)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-dc2626?style=for-the-badge)](LICENSE)
 ![Manifest](https://img.shields.io/badge/manifest-v3-16a34a?style=for-the-badge&logo=googlechrome)
 [![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Brave%20%7C%20Edge%20%7C%20Titanium%20%7C%20Orion-9333ea?style=for-the-badge&logo=googlechrome)](https://github.com/shadow-x78/teamx-adblock)
@@ -92,6 +92,7 @@
 - 🔄 **تحديثات آلية على لينكس:** تدعم إصدارات كروم على لينكس بروتوكول Omaha لفحص المانيفست وتثبيت التحديثات الموقّعة من GitHub دون خطوات يدوية.
 - 🎨 **هوية بصرية أصلية:** أيقونات وشعار فيكتور مستوحى مباشرة من درع TeamX الرسمي لموقع FareeqX.
 - 🪶 **صفر اعتماديات:** كود جافاسكريبت نقي ونظيف بدون أي مكتبات خارجية.
+- 🧲 **فلاتر ذاتية التحديث:** يُجلب `remote-rules.json` كل ست ساعات ويُطبَّق كقواعد حظر ديناميكية ومحددات حية. أي مضيفات سكربتات إعلانية تظهر داخل الفتحات المحذوفة تُلتقط تلقائياً وتُحظر في الدورة التالية.
 
 ---
 
@@ -206,6 +207,9 @@ teamx-adblock/
 ├── popup.js                     # منطق القائمة: المفتاح والعداد واللغة
 ├── rules.css                    # قواعد إخفاء الإعلانات التجميلية
 ├── rules.json                   # قواعد حظر الشبكة Declarative Net Request
+├── remote-rules.json            # تغذية الفلاتر المتزامنة تلقائياً (نطاقات، محددات، أنماط)
+├── tests/
+│   └── contract.test.js         # اختبارات العقد بدون اعتماديات (node:test)
 ├── manifest.json                # إعدادات الإضافة بمعمارية Manifest V3
 ├── updates.xml                  # ملف بروتوكول التحديث التلقائي لكروم
 ├── CHANGELOG.md                 # سجل التغييرات الدلالي

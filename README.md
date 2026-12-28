@@ -8,7 +8,7 @@
 
 Precision ad popup blocker engineered exclusively for FareeqX (`fareeqx.com`).
 
-[![Version](https://img.shields.io/badge/version-1.8.0-2563eb?style=for-the-badge&logo=semver)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.9.0-2563eb?style=for-the-badge&logo=semver)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-dc2626?style=for-the-badge)](LICENSE)
 ![Manifest](https://img.shields.io/badge/manifest-v3-16a34a?style=for-the-badge&logo=googlechrome)
 [![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Brave%20%7C%20Edge%20%7C%20Titanium%20%7C%20Orion-9333ea?style=for-the-badge&logo=googlechrome)](https://github.com/shadow-x78/teamx-adblock)
@@ -90,6 +90,7 @@ It actively terminates and neutralizes:
 - 🛑 **Complete Ad Annihilation:** Zero in-page banners, zero floating bars, zero popunders, and zero click popups.
 - 🦊 **Universal Compatibility:** Full native support for Chromium (Chrome, Brave, Edge, Titanium Browser), Gecko (Mozilla Firefox 140+), and iPhone/iPad through Orion by Kagi.
 - 🔄 **Automated Updates on Linux:** Built-in Omaha protocol support lets Linux Chrome installations poll the manifest and install signed updates from GitHub without manual steps.
+- 🧲 **Self-Updating Filters:** `remote-rules.json` is fetched every six hours and applied as dynamic DNR rules plus live selectors. External ad-script hosts found inside removed ad slots are captured automatically and blocked on the next pass.
 - 🎨 **Authentic Brand Iconography:** Custom vector-crafted brand shield designed around the official FareeqX TeamX identity.
 - 🪶 **Zero Dependencies:** Pure, clean, lightweight vanilla JavaScript without third-party libraries.
 
@@ -209,6 +210,9 @@ teamx-adblock/
 ├── popup.js                     # Toolbar panel logic: switch, counter, language
 ├── rules.css                    # Cosmetic ad hiding & layout collapse
 ├── rules.json                   # Declarative Net Request blocking rules
+├── remote-rules.json            # Auto-synced filter feed (domains, selectors, patterns)
+├── tests/
+│   └── contract.test.js         # Zero-dependency contract tests (node:test)
 ├── manifest.json                # Manifest V3 extension configuration
 ├── updates.xml                  # Chrome Autoupdate protocol manifest
 ├── CHANGELOG.md                 # Semantic versioning release log

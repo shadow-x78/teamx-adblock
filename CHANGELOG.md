@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.9.0] - 2026-12-28
+
+### Added
+- feat: automatic filter sync. The service worker fetches `remote-rules.json`
+  from the main branch at startup and every six hours (`alarms`), validates it,
+  stores it in `chrome.storage.local`, and installs dynamic
+  `declarativeNetRequest` rules for any listed domains. New selectors and
+  notice markers reach the content script live through the republished
+  contract attribute, without reloading the page or republishing the extension.
+- feat: automatic ad-host capture. When the content script removes an ad slot,
+  it extracts external `script`/`iframe` hosts from that slot and relays them
+  through the isolated bridge to the service worker, which stores them and adds
+  blocking dynamic rules. The site host, its subdomains, and a small allowlist
+  of asset/analytics hosts are never learned.
+- deps: `alarms` permission and `https://raw.githubusercontent.com/*` host
+  permission for the filter sync.
+
+### Fixed
+- fix: cover the new ad network observed on the site: `hdbtop.com`
+  (`/code/ofryqs457658`, `j6ncx.js`) and `uuidksinc.net` (match iframes and
+  clickunder). Added static DNR rules, script/iframe selectors,
+  `.ofryqs457658` containers, and the related probe/listener patterns.
+
+### Changed
+- Version bumped to 1.9.0 across `manifest.json`, `updates.xml`,
+  `package.json`, and the documentation badges.
+
 ## [v1.8.0] - 2026-12-06
 
 ### Added
